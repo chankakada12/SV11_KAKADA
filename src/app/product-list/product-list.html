@@ -1,0 +1,8 @@
+<div *ngIf="loading" class="loading-text">Loading products...</div>
+
+<div *ngIf="!loading" class="products-container">
+  <app-product-card
+    *ngFor="let item of products; trackBy: trackById"
+    [product]="item">
+  </app-product-card>
+</div>

@@ -1,0 +1,31 @@
+<div *ngIf="loading" class="loading">Loading...</div>
+
+<div *ngIf="!loading && product" class="product-detail">
+  <!-- Image -->
+  <div class="flex justify-center items-center">
+    <img [src]="product.image" alt="{{product.title}}" />
+  </div>
+
+  <!-- Info -->
+  <div class="product-info flex flex-col justify-between">
+    <div>
+      <h1>{{ product.title }}</h1>
+      <p class="price">{{ product.price | currency }}</p>
+      <p class="description">{{ product.description }}</p>
+    </div>
+
+    <!-- Quantity + Add to Cart -->
+    <div class="flex items-center space-x-4 mt-4">
+      <div class="quantity-selector">
+        <button (click)="decreaseQuantity()">-</button>
+        <span>{{ quantity }}</span>
+        <button (click)="increaseQuantity()">+</button>
+      </div>
+
+      <button (click)="addToCart()" class="add-btn">
+        <span>🛒</span>
+        <span>Add to Cart</span>
+      </button>
+    </div>
+  </div>
+</div>

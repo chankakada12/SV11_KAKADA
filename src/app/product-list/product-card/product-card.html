@@ -1,0 +1,29 @@
+<div class="product-card" [routerLink]="['/product', product.id]">
+  <!-- Category Badge -->
+  <div class="category-badge">
+    <span>{{ product.category }}</span>
+  </div>
+
+  <!-- Product Image -->
+  <div class="image-box">
+    <img [src]="product.image" alt="{{ product.title }}">
+  </div>
+
+  <!-- Title -->
+  <h1 class="product-title">{{ product.title }}</h1>
+
+  <!-- Price -->
+  <div class="price-box">
+    <p>{{ product.price | currency }}</p>
+  </div>
+
+  <!-- Description -->
+  <p class="product-description">{{ product.description }}</p>
+
+  <!-- Button -->
+  <button 
+    class="add-btn" 
+    (click)="addProductToCart(); $event.stopPropagation()">
+    Add To Cart
+  </button>
+</div>
